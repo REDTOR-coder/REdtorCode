@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<title>REDTOR</title>
+<style>
+/* === СТИЛИ === */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;color:#fff;min-height:100vh;background:#05070d;overflow-x:hidden;}
+body::before{ content:"";position:fixed;inset:0;z-index:-2;
+background: radial-gradient(circle at 15% 10%, rgba(0,180,255,0.18), transparent 40%), radial-gradient(circle at 85% 25%, rgba(0,120,255,0.12), transparent 45%), linear-gradient(180deg, #08131f 0%, #05070d 60%, #04060b 100%);}
+body::after{ content:"REDTOR";position:fixed;top:48%;left:50%; transform:translate(-50%,-50%); font-size:60px;font-weight:700;letter-spacing:6px;color:rgba(255,0,0,0.065);filter:blur(4px);white-space:nowrap; pointer-events:none;z-index:-1;}
+
+.header{padding:18px 20px;display:flex;justify-content:space-between;align-items:center;}
+.mini-logo{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#00c6ff,#0072ff);display:flex;align-items:center;justify-content:center;font-weight:700;}
+
+.screen{display:none;padding:22px;padding-bottom:120px;}
+.screen.active{display:block;}
+
+h1{font-size:26px;margin-bottom:12px;}
+p{font-size:14px;opacity:.75;line-height:1.6;}
+
+.card{margin-top:18px;padding:22px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(10px);}
+.btn{margin-top:16px;padding:15px;border-radius:16px;text-align:center;font-weight:600;background:linear-gradient(135deg,#00c6ff,#0072ff);cursor:pointer;}
+.btn:active{transform:scale(.97);}
+
+.tabs{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);width:92%;padding:10px 8px;border-radius:22px;display:flex;justify-content:space-around;background:linear-gradient(180deg, rgba(8,19,31,.95), rgba(5,7,13,.95));border:1px solid rgba(255,255,255,.06);}
+.tab{flex:1;text-align:center;font-size:13px;padding:10px 0;border-radius:14px;opacity:.45;}
+.tab.active{opacity:1;background:linear-gradient(135deg,#00c6ff,#0072ff);}
+
+.form-card{margin-top:20px;padding:22px;border-radius:22px;background:rgba(0,198,255,.05);border:1px solid rgba(0,198,255,.2);}
+.form-card input{width:100%;padding:12px;margin-top:6px;border-radius:10px;border:none;background:rgba(255,255,255,.08);color:#fff;}
+.platform{margin-top:18px;padding:24px;border-radius:22px;background:rgba(0,198,255,.08);border:1px solid rgba(0,198,255,.35);text-align:center;font-size:18px;font-weight:600;}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div>REDTOR</div>
+  <div class="mini-logo">R</div>
+</div>
+
+<!-- ГЛАВНАЯ -->
+<div class="screen active" id="home">
+  <h1>REDTOR — ваш надежный партнер в процессинге</h1>
+  <p>Чистый процессинг. Надежные платежи. Новые возможности — скоро у вас.</p>
+  <div class="btn" onclick="openTab('services')">Перейти к услугам</div>
+</div>
+
+<!-- УСЛУГИ -->
+<div class="screen" id="services">
+  <h1>Площадки</h1>
+  <div class="platform" onclick="openTab('payscrow')">PaysCrow</div>
+</div>
+
+<!-- PAYSCROW -->
+<div class="screen" id="payscrow">
+  <h1>PaysCrow</h1>
+  <div class="card"><h3>Заполните форму</h3><div class="btn" onclick="startForm()">Начать подключение</div></div>
+</div>
+
+<!-- ФОРМА -->
+<div class="screen" id="form">
+  <h1>Подключение</h1>
+  <p id="formHint">Введите ваше имя</p>
+  <div class="form-card">
+    <input id="formInput" placeholder="Имя">
+    <div class="btn" onclick="nextStep()">Далее</div>
+  </div>
+</div>
+
+<!-- О НАС -->
+<div class="screen" id="about">
+  <h1>REDTOR — чистый процессинг для вашего бизнеса</h1>
+  <div class="card">
+    <p>Мы интегрируем наши решения на площадки, обеспечивая только белый трафик и прозрачные платежи. Забудьте о рисках, заморочках и скрытых комиссиях — с REDTOR ваш бизнес работает стабильно и безопасно.</p>
+    <p>Наши инструменты адаптированы под масштабирование любого проекта: от небольших сервисов до крупных платформ. Каждый платеж проходит через надежную систему контроля, а наши технологии обеспечивают прозрачность и скорость транзакций.</p>
+    <p>И это лишь начало. Совсем скоро мы станем первыми, кто откроет вам уникальную возможность, которая изменит привычный подход к процессингу.</p>
+  </div>
+</div>
+
+<!-- ПОДДЕРЖКА -->
+<div class="screen" id="support">
+  <h1>Поддержка</h1>
+  <div class="card">Поддержка 24/7.</div>
+</div>
+
+<!-- ТАБЫ -->
+<div class="tabs">
+  <div class="tab active" onclick="openTab('home',this)">Главная</div>
+  <div class="tab" onclick="openTab('services',this)">Услуги</div>
+  <div class="tab" onclick="openTab('about',this)">О нас</div>
+  <div class="tab" onclick="openTab('support',this)">Поддержка</div>
+</div>
+
+<script>
+// === ДАННЫЕ ФОРМЫ ===
+let step = 0;
+const steps = [
+  {key:"username", hint:"Введите ваш Telegram username", ph:"@username"},
+  {key:"name", hint:"Введите ваше имя", ph:"Имя"},
+  {key:"surname", hint:"Введите фамилию", ph:"Фамилия"},
+  {key:"passport", hint:"Введите паспортные данные", ph:"Паспортные данные"}
+];
+
+let userData = {username:"", name:"", surname:"", passport:""};
+
+// === ОТКРЫТИЕ ВКЛАДОК ===
+function openTab(id,el){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(el){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active')); el.classList.add('active');}
+}
+
+// === НАЧАЛО ФОРМЫ ===
+function startForm(){
+  step=0;
+  const input=document.getElementById("formInput");
+  document.getElementById("formHint").innerText=steps[0].hint;
+  input.placeholder=steps[0].ph;
+  input.value="";
+  openTab('form');
+}
+
+// === СЛЕДУЮЩИЙ ШАГ ===
+function nextStep(){
+  const input=document.getElementById("formInput");
+  if(!input.value) return;
+  userData[steps[step].key] = input.value;
+  step++;
+  if(step<steps.length){
+    document.getElementById("formHint").innerText=steps[step].hint;
+    input.placeholder=steps[step].ph;
+    input.value="";
+  } else {
+    finishForm();
+  }
+}
+
+// === ОТПРАВКА ФОРМЫ ===
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwljiqhFAnsGLSmdw9jTac5dnPdWwYOXaLKur3s09L-_v7q61TJZqhuXja2jZh5Dbw/exec"; // <-- Вставь сюда URL Web App
+const BOT_TOKEN = "8493955165:AAEjVXE3iFkCCWmj97QiC2RvEKzmyWS2csw"; // <-- Вставь сюда токен бота
+const CHAT_ID = "8535396283"; // <-- Вставь сюда chat_id
+
+async function finishForm(){
+  const card = document.querySelector(".form-card");
+  card.innerHTML="Отправка...";
+  const tg = window.Telegram.WebApp;
+  const data = {...userData, telegram_id: tg.initDataUnsafe.user?.id || "unknown"};
+
+  // 1️⃣ Отправка в Google Sheets
+  try{
+    await fetch(SCRIPT_URL,{
+      method:"POST",
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify(data)
+    });
+  } catch(e){ console.log("Ошибка Google Sheets:", e); }
+
+  // 2️⃣ Отправка в Telegram
+  try{
+    await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,{
+      method:"POST",
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        chat_id: CHAT_ID,
+        text: `Новая заявка:\nUsername: ${data.username}\nИмя: ${data.name}\nФамилия: ${data.surname}\nПаспорт: ${data.passport}`
+      })
+    });
+  } catch(e){ console.log("Ошибка Telegram:", e); }
+
+  card.innerHTML="<h3>Заявка отправлена ✅</h3>";
+}
+
+async function loadRates(){
+  try{
+    const eurRes = await fetch("https://api.exchangerate.host/latest?base=EUR&symbols=RUB");
+    const usdRes = await fetch("https://api.exchangerate.host/latest?base=USD&symbols=RUB");
+    const eurRate = (await eurRes.json()).rates.RUB;
+    const usdRate = (await usdRes.json()).rates.RUB;
+    updateRate("eurRate",eurRate);
+    updateRate("usdtRate",usdRate); // USD ≈ USDT
+  } catch(e){
+    console.log("Ошибка курсов:", e);
+    document.getElementById("eurRate").innerText="Ошибка";
+    document.getElementById("usdtRate").innerText="Ошибка";
+  }
+}
+
+function updateRate(id,val){
+  const el=document.getElementById(id);
+  const prev=parseFloat(el.dataset.val||0);
+  el.innerText = val.toFixed(2)+" ₽";
+  el.dataset.val = val;
+  el.className="rate-value "+(val>prev?"flash-up":"flash-down");
+  setTimeout(()=>el.className="rate-value",400);
+}
+
+</script>
+</body>
+</html>
